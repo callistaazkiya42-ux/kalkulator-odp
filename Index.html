@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFFNETCALC - 9 Stage Cascaded ODP</title>
+    <style>
+        /* CSS MURNI - OFFLINE SUPPORT */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.5; padding-bottom: 2rem; }
+        
+        /* Header */
+        .header { background-color: #1e1b4b; color: white; padding: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .header-title { font-size: 1.25rem; font-weight: bold; letter-spacing: 1px; margin-bottom: 2px; }
+        .header-subtitle { color: #a5b4fc; font-size: 0.75rem; }
+        
+        /* Layout */
+        .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .card { background-color: white; border: 1px solid #e2e8f0; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
+        
+        /* Main Input OLT */
+        .main-input-card { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+        .main-input-left { display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 250px; }
+        .icon-box { background-color: #e0e7ff; color: #4338ca; padding: 0.75rem; border-radius: 0.5rem; display: flex; justify-content: center; align-items: center; }
+        .icon-box svg { width: 24px; height: 24px; }
+        .main-input-text h2 { font-size: 1.125rem; font-weight: 600; color: #334155; }
+        .main-input-text p { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+        .main-input-right { display: flex; align-items: center; gap: 0.5rem; }
+        .main-input-right span { font-size: 1rem; color: #64748b; font-weight: bold; }
+        .main-input-right input { width: 100px; padding: 0.5rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.375rem; text-align: right; font-weight: bold; font-size: 1rem; outline: none; }
+        .main-input-right input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
+
+        /* Grid ODP */
+        .odp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        
+        /* ODP Card Internal */
+        .odp-header { background-color: #f5f3ff; padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+        .odp-title { font-weight: 600; color: #3730a3; font-size: 0.875rem; }
+        .odp-badge { font-size: 0.75rem; font-weight: 600; color: #6366f1; }
+        .odp-badge.end { color: #ef4444; }
+        .odp-body { padding: 1rem; display: flex; flex-direction: column; gap: 1rem; flex: 1; }
+        
+        .input-group label { display: block; font-size: 0.7rem; color: #64748b; font-weight: 700; margin-bottom: 0.25rem; text-transform: uppercase; }
+        .input-group .val-input { font-size: 1.25rem; font-weight: bold; color: #1e293b; }
+        .input-group select { width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 0.375rem; background-color: #f8fafc; font-size: 0.875rem; outline: none; cursor: pointer; }
+        .input-group select:focus { border-color: #6366f1; box-shadow: 0 0 0 2px #e0e7ff; }
+        
+        .odp-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid #f1f5f9; display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; font-size: 0.85rem; }
+        .odp-footer .lbl { color: #64748b; }
+        .odp-footer .val-thru { text-align: right; font-weight: 600; color: #1e293b; }
+        .odp-footer .val-ont { text-align: right; font-weight: bold; }
+        
+        /* Status Colors */
+        .status-bar { text-align: center; font-size: 0.75rem; font-weight: bold; padding: 0.5rem; letter-spacing: 0.5px; }
+        .bg-success { background-color: #dcfce7; color: #15803d; }
+        .bg-warning { background-color: #fef9c3; color: #a16207; }
+        .bg-danger { background-color: #fee2e2; color: #b91c1c; }
+        .text-success { color: #16a34a; }
+        .text-warning { color: #ca8a04; }
+        .text-danger { color: #dc2626; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <div class="header-title">AFFNETCALC</div>
+                <div class="header-subtitle">9-Stage Cascaded ODP Splitter Ratio</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Input Laser Utama -->
+        <div class="card main-input-card">
+            <div class="main-input-left">
+                <div class="icon-box">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div class="main-input-text">
+                    <h2>Input Laser Utama OLT</h2>
+                    <p>Masukkan redaman awal dari pemancar atau jalur utama.</p>
+                </div>
+            </div>
+            <div class="main-input-right">
+                <span style="color: #4f46e5;">⚡</span>
+                <input type="number" id="input-olt" value="-9.60" step="0.1">
+                <span>dBm</span>
+            </div>
+        </div>
+
+        <!-- ODP Cards Container -->
+        <div id="odp-container" class="odp-grid">
+            <!-- Kartu ODP akan di-generate oleh JavaScript di sini -->
+        </div>
+
+    </main>
+
+    <script>
+        // Data referensi loss lengkap sesuai standar FBT Splitter
+        const lossFBT = {
+            "Tanpa Ratio": { drop: 0.0, thru: 0.10 },
+            "01:99": { drop: 21.0, thru: 0.15 },
+            "02:98": { drop: 18.0, thru: 0.20 },
+            "03:97": { drop: 16.2, thru: 0.25 },
+            "04:96": { drop: 15.0, thru: 0.30 },
+            "05:95": { drop: 14.0, thru: 0.40 },
+            "06:94": { drop: 13.0, thru: 0.45 },
+            "07:93": { drop: 12.2, thru: 0.50 },
+            "08:92": { drop: 11.5, thru: 0.55 },
+            "09:91": { drop: 11.0, thru: 0.60 },
+            "10:90": { drop: 10.5, thru: 0.65 },
+            "15:85": { drop: 8.5, thru: 0.95 },
+            "20:80": { drop: 7.3, thru: 1.25 },
+            "25:75": { drop: 6.3, thru: 1.95 },
+            "30:70": { drop: 5.5, thru: 2.20 },
+            "35:65": { drop: 4.8, thru: 2.50 },
+            "40:60": { drop: 4.2, thru: 2.80 },
+            "45:55": { drop: 3.8, thru: 3.10 },
+            "50:50": { drop: 3.5, thru: 3.50 }
+        };
+
+        const lossPLC = {
+            "1:2": 3.5,
+            "1:4": 7.2,
+            "1:8": 10.5,
+            "1:16": 13.8
+        };
+
+        const TOTAL_ODP = 9;
+        const odpContainer = document.getElementById('odp-container');
+        const inputOlt = document.getElementById('input-olt');
+
+        // Render Kartu ODP
+        function renderODPCards() {
+            odpContainer.innerHTML = '';
+            for (let i = 1; i <= TOTAL_ODP; i++) {
+                const isLast = (i === TOTAL_ODP);
+                const badgeClass = isLast ? 'odp-badge end' : 'odp-badge';
+                const badgeText = isLast ? '🚩 End of Line' : '🔗 Cascaded';
+
+                const cardHtml = `
+                    <div class="card">
+                        <div class="odp-header">
+                            <span class="odp-title">ODP Ke-${i} (${i})</span>
+                            <span class="${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="odp-body">
+                            <div class="input-group">
+                                <label>Daya Masuk (Input)</label>
+                                <div id="input-odp-${i}" class="val-input">- dBm</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Ratio FBT Splitter</label>
+                                <select id="fbt-${i}" onchange="calculate()">
+                                    ${Object.keys(lossFBT).map(k => `<option value="${k}" ${k==='10:90'?'selected':''}>${k}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Splitter PLC Drop</label>
+                                <select id="plc-${i}" onchange="calculate()">
+                                    ${Object.keys(lossPLC).map(k => `<option value="${k}" ${k==='1:8'?'selected':''}>${k}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="odp-footer">
+                                <div class="lbl">Next ODP (Thru):</div>
+                                <div id="thru-odp-${i}" class="val-thru">- dBm</div>
+                                <div class="lbl">Output ONT:</div>
+                                <div id="ont-odp-${i}" class="val-ont">- dBm</div>
+                            </div>
+                        </div>
+                        <div id="status-${i}" class="status-bar">
+                            <!-- Status Update here -->
+                        </div>
+                    </div>
+                `;
+                odpContainer.insertAdjacentHTML('beforeend', cardHtml);
+            }
+        }
+
+        // Kalkulasi Logika Redaman
+        function calculate() {
+            let currentInput = parseFloat(inputOlt.value);
+            if(isNaN(currentInput)) currentInput = 0;
+
+            for (let i = 1; i <= TOTAL_ODP; i++) {
+                const fbtSelect = document.getElementById(`fbt-${i}`).value;
+                const plcSelect = document.getElementById(`plc-${i}`).value;
+
+                // Update Daya Masuk Tampilan
+                document.getElementById(`input-odp-${i}`).innerText = currentInput.toFixed(2) + " dBm";
+
+                const currentFbtLoss = lossFBT[fbtSelect];
+                const currentPlcLoss = lossPLC[plcSelect];
+
+                // Hitung Output ONT (Input - FBT Drop Loss - PLC Loss)
+                const ontOutput = currentInput - currentFbtLoss.drop - currentPlcLoss;
+                const ontEl = document.getElementById(`ont-odp-${i}`);
+                ontEl.innerText = ontOutput.toFixed(2) + " dBm";
+
+                // Update Status ONT
+                const statusEl = document.getElementById(`status-${i}`);
+                if (ontOutput >= -25) {
+                    statusEl.innerText = ontOutput >= -23 ? "Normal / Bagus" : "Cukup / Warning";
+                    statusEl.className = "status-bar bg-success";
+                    ontEl.className = "val-ont text-success";
+                } else if (ontOutput >= -27) {
+                    statusEl.innerText = "Cukup / Warning";
+                    statusEl.className = "status-bar bg-warning";
+                    ontEl.className = "val-ont text-warning";
+                } else {
+                    statusEl.innerText = "Drop / RTO";
+                    statusEl.className = "status-bar bg-danger";
+                    ontEl.className = "val-ont text-danger";
+                }
+
+                // Hitung Next ODP (Input - FBT Thru Loss)
+                const nextOdp = currentInput - currentFbtLoss.thru;
+                
+                if (i < TOTAL_ODP) {
+                    document.getElementById(`thru-odp-${i}`).innerText = nextOdp.toFixed(2) + " dBm";
+                } else {
+                    document.getElementById(`thru-odp-${i}`).innerText = "END";
+                }
+
+                // Set input untuk ODP berikutnya
+                currentInput = nextOdp;
+            }
+        }
+
+        // Inisialisasi
+        inputOlt.addEventListener('input', calculate);
+        renderODPCards();
+        
+        // Atur nilai default awal agar berurutan
+        if(document.getElementById('fbt-1')) document.getElementById('fbt-1').value = "25:75";
+        if(document.getElementById('fbt-2')) document.getElementById('fbt-2').value = "20:80";
+        if(document.getElementById('fbt-3')) document.getElementById('fbt-3').value = "15:85";
+        if(document.getElementById('fbt-4')) document.getElementById('fbt-4').value = "10:90";
+        if(document.getElementById('fbt-5')) document.getElementById('fbt-5').value = "10:90";
+        
+        calculate();
+    </script>
+</body>
+</html>
